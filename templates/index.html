@@ -1,0 +1,512 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TruthLens AI | Fake News Detector</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/main.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        <span class="logo-icon">✦</span>
+        TruthLens <span class="ai">AI</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#detector">Detect News</a>
+        <a href="#trending">Trending</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="#detector" class="nav-button">
+        Get Started →
+    </a>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            ✨ INTELLIGENT NEWS VERIFICATION
+        </span>
+
+        <h1>
+            Don't Just Read News.<br>
+            <span>Verify The Truth.</span>
+        </h1>
+
+        <p>
+            Detect misleading information, analyze suspicious
+            claims and make smarter decisions with TruthLens AI.
+        </p>
+
+        <a href="#detector" class="primary-button">
+            Start Analyzing →
+        </a>
+
+        <div class="hero-stats">
+
+            <div>
+                <h3>AI</h3>
+                <span>Powered Analysis</span>
+            </div>
+
+            <div>
+                <h3>24/7</h3>
+                <span>News Verification</span>
+            </div>
+
+            <div>
+                <h3>Smart</h3>
+                <span>Text Analysis</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="visual-card">
+
+            <div class="visual-top">
+                <span>✦ TruthLens Analysis</span>
+                <span class="live-dot">● Live</span>
+            </div>
+
+            <div class="shield">🛡️</div>
+
+            <h3>Think Before You Trust</h3>
+
+            <p>
+                Every headline deserves a closer look.
+            </p>
+
+            <div class="visual-progress">
+                <div></div>
+            </div>
+
+            <span class="visual-caption">
+                Smart credibility analysis
+            </span>
+
+        </div>
+
+        <div class="floating-card">
+            ✓ Verify before sharing
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DETECTION SECTION -->
+
+<section class="detector-section" id="detector">
+
+    <div class="section-heading">
+
+        <span class="section-tag">AI NEWS DETECTOR</span>
+
+        <h2>Analyze Your <span>News</span></h2>
+
+        <p>
+            Paste a news article, headline or claim below.
+            Our system will analyze its credibility indicators.
+        </p>
+
+    </div>
+
+
+    <div class="detector-card">
+
+        <div class="detector-card-header">
+
+            <div>
+                <h3>News Analysis Tool</h3>
+                <p>Enter the content you want to verify.</p>
+            </div>
+
+            <span class="secure-tag">🔒 Secure Analysis</span>
+
+        </div>
+
+
+        <form method="POST" action="" id="newsForm">
+
+            {% csrf_token %}
+
+            <label for="newsInput">News Content</label>
+
+            <textarea
+                id="newsInput"
+                name="news"
+                maxlength="10000"
+                placeholder="Paste your news article or headline here..."
+                required>{{ news }}</textarea>
+
+            <div class="input-footer">
+
+                <span id="charCount">0 / 10000 characters</span>
+
+                <button type="button" id="clearButton">
+                    Clear Text
+                </button>
+
+            </div>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="analyze-button" id="analyzeButton">
+
+                <span id="buttonText">
+                    ✦ Analyze News Now
+                </span>
+
+                <span id="loadingSpinner" class="spinner"></span>
+
+            </button>
+
+            <p class="privacy-note">
+                Your input is processed for analysis.
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- LOADING ANIMATION -->
+
+<div class="loading-overlay" id="loadingOverlay">
+
+    <div class="loading-box">
+
+        <div class="loader-animation">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <h3>Analyzing Your News...</h3>
+
+        <p id="loadingText">
+            Scanning text for credibility indicators
+        </p>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ANALYSIS RESULTS -->
+
+{% if result %}
+
+<section class="results-section" id="results">
+
+    <div class="section-heading">
+
+        <span class="section-tag">ANALYSIS COMPLETE</span>
+
+        <h2>Your News <span>Report</span></h2>
+
+        <p>
+            Here are the credibility indicators found in your text.
+        </p>
+
+    </div>
+
+
+    <div class="results-grid">
+
+        <div class="result-card score-card">
+
+            <h3>Suspicious Language Score</h3>
+
+            <div class="meter-container">
+
+                <div class="meter"
+                     style="--score: {{ result.score }}">
+
+                    <div class="meter-inner">
+
+                        <strong>{{ result.score }}%</strong>
+
+                        <span>Risk Score</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <span class="verdict {{ result.color }}">
+                {{ result.verdict }}
+            </span>
+
+            <p>
+                This score represents suspicious language
+                indicators, not a verified probability of fake news.
+            </p>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <h3>Analysis Overview</h3>
+
+            <div class="overview-item">
+                <span>Words Analyzed</span>
+                <strong>{{ result.word_count }}</strong>
+            </div>
+
+            <div class="overview-item">
+                <span>Suspicious Terms</span>
+                <strong>{{ result.found_words|length }}</strong>
+            </div>
+
+            <div class="overview-item">
+                <span>Risk Assessment</span>
+                <strong>{{ result.verdict }}</strong>
+            </div>
+
+            <div class="overview-item">
+                <span>Analysis Status</span>
+                <strong class="status-success">Completed ✓</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUSPICIOUS WORDS -->
+
+    <div class="result-card suspicious-card">
+
+        <h3>🔍 Suspicious Words Detected</h3>
+
+        <p>
+            These words matched our current suspicious-language
+            indicator list.
+        </p>
+
+        <div class="word-list">
+
+            {% for word in result.found_words %}
+
+                <span class="suspicious-word">
+                    ⚠ {{ word }}
+                </span>
+
+            {% empty %}
+
+                <span class="no-words">
+                    ✓ No suspicious indicator words detected.
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ORIGINAL TEXT -->
+
+    <div class="result-card">
+
+        <h3>Analyzed Content</h3>
+
+        <div class="analyzed-text">
+            {{ news }}
+        </div>
+
+    </div>
+
+
+    <div class="disclaimer">
+        <strong>Important:</strong>
+        This result is an automated preliminary assessment.
+        Suspicious wording does not prove that a news article is
+        false. Always verify claims using reliable sources.
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features-section" id="about">
+
+    <div class="section-heading">
+
+        <span class="section-tag">WHY TRUTHLENS AI?</span>
+
+        <h2>Powerful Features. <span>Smarter Decisions.</span></h2>
+
+        <p>
+            Everything you need to evaluate news more carefully.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Fake News Detection</h3>
+            <p>
+                Analyze text for suspicious language and
+                credibility indicators.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Risk Meter</h3>
+            <p>
+                Understand the detected risk indicators
+                through a visual score.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Word Detection</h3>
+            <p>
+                Identify words and expressions that may
+                indicate sensationalism.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Analysis</h3>
+            <p>
+                Get an analysis report after submitting
+                your news content.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRENDING NEWS -->
+
+<section class="trending-section" id="trending">
+
+    <div class="section-heading">
+
+        <span class="section-tag">STAY INFORMED</span>
+
+        <h2>Trending <span>News</span></h2>
+
+        <p>
+            Explore popular topics and stay updated.
+        </p>
+
+    </div>
+
+
+    <div class="trending-grid">
+
+        {% for item in trending_news %}
+
+        <div class="trending-card">
+
+            <span class="news-category">
+                {{ item.category }}
+            </span>
+
+            <h3>{{ item.title }}</h3>
+
+            <p>{{ item.description }}</p>
+
+            <span class="news-tag">
+                {{ item.tag }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="trending-note">
+        Demo trending topics. Connect a live news API to display
+        current headlines.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        ✦ TruthLens <span>AI</span>
+    </div>
+
+    <p>
+        Empowering people to think critically and share responsibly.
+    </p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#detector">Detector</a>
+        <a href="#trending">Trending</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="copyright">
+        © 2026 TruthLens AI. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>
